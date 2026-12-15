@@ -1,4 +1,4 @@
-# 02 · Variables, locals and outputs
+# 02 - Variables, locals and outputs
 
 How to pass values into a configuration, compute values inside it, and get values back out. Uses only the `local` provider, so no cloud account is needed.
 

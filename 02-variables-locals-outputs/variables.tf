@@ -1,4 +1,4 @@
-# DEMO 1: primitive types
+# Demo 1: Primitive types
 variable "project" {
   type    = string
   default = "webapp"
@@ -19,7 +19,7 @@ variable "create_readme" {
   default = true
 }
 
-# DEMO 2: validation
+# Demo 2: Validation
 variable "environment" {
   type    = string
   default = "dev"
@@ -30,12 +30,12 @@ variable "environment" {
   }
 }
 
-# DEMO 3: required (no default)
+# Demo 3: Required (no default)
 variable "owner" {
   type = string
 }
 
-# DEMO 4: collections
+# Demo 4: Collections
 variable "regions" {
   type    = list(string)
   default = ["southeastasia", "eastasia"]
@@ -46,7 +46,7 @@ variable "tags" {
   default = {}
 }
 
-# DEMO 5: object
+# Demo 5: Object
 variable "app_settings" {
   type = object({
     port         = number
@@ -60,7 +60,7 @@ variable "app_settings" {
   }
 }
 
-# DEMO 6: sensitive, set with: export TF_VAR_api_token=demo-token-123
+# Demo 6: Sensitive, set with: export TF_VAR_api_token=demo-token-123
 variable "api_token" {
   type      = string
   sensitive = true
