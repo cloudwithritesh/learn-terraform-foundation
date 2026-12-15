@@ -1,0 +1,23 @@
+# Provider plugins downloaded by `terraform init`
+.terraform/
+
+# State files: these can hold secrets, so never commit them.
+# (Remote state is covered in a later lesson.)
+*.tfstate
+*.tfstate.*
+
+# Saved plans and graph images from the demo
+*.tfplan
+graph.dot
+graph.png
+graph.svg
+
+# Files Terraform creates during the demo
+generated/
+
+# Crash logs
+crash.log
+
+# Keep .terraform.lock.hcl out of the lesson repo so each student's
+# `terraform init` shows the lock file being created.
+.terraform.lock.hcl
