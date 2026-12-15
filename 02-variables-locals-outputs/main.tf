@@ -12,21 +12,21 @@ resource "local_file" "app_config" {
   })
 }
 
-# DEMO 7: number drives count
+# Demo 7: Number drives count
 resource "local_file" "replica" {
   count    = var.replica_count
   filename = "${path.module}/generated/${local.name_prefix}-replica-${count.index}.txt"
   content  = "Replica ${count.index}\n"
 }
 
-# DEMO 8: bool turns a resource on or off
+# Demo 8: Bool turns a resource on or off
 resource "local_file" "readme" {
   count    = var.create_readme ? 1 : 0
   filename = "${path.module}/generated/README.txt"
   content  = "${local.name_prefix} owned by ${var.owner}\n"
 }
 
-# DEMO 9: sensitive value hidden in plan
+# Demo 9: Sensitive value hidden in plan
 resource "local_sensitive_file" "secret" {
   filename = "${path.module}/generated/${local.name_prefix}.env"
   content  = "API_TOKEN=${var.api_token}\n"

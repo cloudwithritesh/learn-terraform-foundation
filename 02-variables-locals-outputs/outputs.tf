@@ -14,7 +14,7 @@ output "common_tags" {
   value = local.common_tags
 }
 
-# DEMO 10: remove sensitive = true and run plan
+# Demo 10: Remove sensitive = true and run plan
 output "api_token" {
   value     = var.api_token
   sensitive = true
