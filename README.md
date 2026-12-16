@@ -7,3 +7,4 @@ Terraform Foundations lessons. Each folder has its own README.
 | 01 | [How Terraform works](01-how-terraform-works/) | plan, apply, destroy, state, dependency graph |
 | 02 | [Variables, locals and outputs](02-variables-locals-outputs/) | input types, validation, tfvars, precedence, locals, outputs, sensitive values |
 | 03 | [Remote state and import](03-remote-state-and-import/) | terraform_remote_state, state CLI, locking, import blocks, config generation, moved blocks |
+| 04 | [Providers](04-providers/) | required_providers, source address, local names, aliases |
