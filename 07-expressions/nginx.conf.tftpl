@@ -1,0 +1,6 @@
+# ${name}
+%{ for app, port in ports ~}
+upstream ${app} {
+  server 127.0.0.1:${port};
+}
+%{ endfor ~}
