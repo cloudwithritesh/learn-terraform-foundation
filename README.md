@@ -14,3 +14,4 @@ Terraform Foundations lessons. Each folder has its own README.
 | 08 | [Data sources and checks](08-data-sources-and-checks/) | data sources, read during plan or apply, precondition, postcondition, check blocks |
 | 09 | [Git workflow](09-git-workflow/) | track, stage, commit, branches, revert and reset, .gitignore, GitHub Actions plan and apply on Azure with OIDC |
 | 10 | [Module development](10-module-development/) | composition, dependency inversion, data-only modules, preconditions and postconditions, moved |
+| 11 | [Terraform health](11-terraform-health/) | file layout, variable validation, credentials from the environment, manual and auto approval, drift, refresh-only, ignore_changes |
