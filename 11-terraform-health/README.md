@@ -43,8 +43,8 @@ Every variable has a default, so the plain `terraform plan` needs no input.
 **3. Manual or automatic approval**
 
 ```bash
-terraform plan -out=tfplan        # someone reviews this
-terraform apply tfplan            # applies exactly what was reviewed, no prompt
+terraform plan -out=demo.tfplan   # someone reviews this
+terraform apply demo.tfplan       # applies exactly what was reviewed, no prompt
 ```
 
 `terraform apply -auto-approve` skips the review, which is what a pipeline does after tests have passed.
@@ -95,5 +95,5 @@ HCP Terraform runs this kind of check on a schedule with health assessments, cov
 
 ```bash
 terraform destroy -auto-approve
-rm -rf .terraform .terraform.lock.hcl terraform.tfstate* tfplan
+rm -rf .terraform .terraform.lock.hcl terraform.tfstate* demo.tfplan
 ```
