@@ -13,9 +13,9 @@ terraform {
       version = "~> 3.4"
     }
 
-    aws = {
-      source  = "hashicorp/aws"
-      version = "~> 6.0"
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "~> 5.0"
     }
   }
 }

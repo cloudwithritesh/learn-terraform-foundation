@@ -1,5 +1,5 @@
-output "vpc_name" {
-  value = random_pet.vpc.id
+output "vnet_name" {
+  value = random_pet.vnet.id
 }
 
 output "vlan_id" {

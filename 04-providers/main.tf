@@ -10,8 +10,13 @@ data "http" "terraform_latest" {
 }
 
 # Demo 3: aliases
-data "aws_region" "default" {}
+resource "azurerm_resource_group" "primary" {
+  name     = "rg-${random_pet.name.id}"
+  location = "southeastasia"
+}
 
-data "aws_region" "sydney" {
-  provider = aws.sydney
+resource "azurerm_resource_group" "dr" {
+  provider = azurerm.dr
+  name     = "rg-${random_pet.name.id}-dr"
+  location = "eastasia"
 }

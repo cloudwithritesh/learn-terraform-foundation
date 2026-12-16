@@ -13,7 +13,7 @@ locals {
 resource "local_file" "app_config" {
   filename = "${path.module}/generated/app-config.json"
   content = jsonencode({
-    vpc    = local.network.vpc_name
+    vnet   = local.network.vnet_name
     vlan   = local.network.vlan_id
     subnet = local.network.subnet_cidr
   })
