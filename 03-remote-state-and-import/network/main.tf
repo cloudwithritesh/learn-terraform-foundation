@@ -1,5 +1,5 @@
-resource "random_pet" "vpc" {
-  prefix = "vpc"
+resource "random_pet" "vnet" {
+  prefix = "vnet"
   length = 2
 }
 

@@ -7,7 +7,7 @@ Terraform Foundations lessons. Each folder has its own README.
 | 01 | [How Terraform works](01-how-terraform-works/) | plan, apply, destroy, state, dependency graph |
 | 02 | [Variables, locals and outputs](02-variables-locals-outputs/) | input types, validation, tfvars, precedence, locals, outputs, sensitive values |
 | 03 | [Remote state and import](03-remote-state-and-import/) | terraform_remote_state, state CLI, locking, import blocks, config generation, moved blocks |
-| 04 | [Providers](04-providers/) | required_providers, source address, local names, aliases |
+| 04 | [Providers](04-providers/) | required_providers, source address, local names, azurerm aliases |
 | 05 | [Modules](05-modules/) | child module, inputs, outputs, calling a module twice, count on a module, sources |
 | 06 | [Versioning and the lock file](06-versioning-and-lock-file/) | required_version, constraint operators, .terraform.lock.hcl, init -upgrade, root and child constraints |
 | 07 | [Expressions](07-expressions/) | conditionals, for, splat, functions, count, for_each, templatefile, dynamic blocks |

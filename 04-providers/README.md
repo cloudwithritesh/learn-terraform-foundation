@@ -2,20 +2,21 @@
 
 Requiring providers, source addresses, local names and aliases.
 
-The alias demo uses the AWS provider because its point is two configurations of one provider. It only reads the configured region, so dummy keys are enough and no AWS account is needed. The first `terraform init` downloads the AWS provider (about 180 MB). The `http` demo needs internet.
+The alias demo uses `azurerm` and needs a real subscription: `terraform plan` signs in to Azure. It creates two empty resource groups, which cost nothing. The `http` demo needs internet.
 
 | File | Shows |
 |------|-------|
 | `versions.tf` | `required_providers`: source, version, local name |
-| `providers.tf` | a default `aws` configuration and an `aws.sydney` alias |
+| `providers.tf` | a default `azurerm` configuration and an `azurerm.dr` alias |
 | `main.tf` | resources and data sources picking a provider |
 
 ## Setup
 
 ```bash
 cd 04-providers
-export AWS_ACCESS_KEY_ID=demo
-export AWS_SECRET_ACCESS_KEY=demo
+az login
+export TF_VAR_subscription_id=$(az account show --query id -o tsv)
+export TF_VAR_dr_subscription_id=<second subscription id>    # optional, defaults to the first
 terraform init
 ```
 
@@ -29,21 +30,22 @@ ls .terraform/providers/registry.terraform.io/hashicorp/
 terraform version
 ```
 
-`hashicorp/aws` is short for `registry.terraform.io/hashicorp/aws`: hostname, namespace, type.
+`hashicorp/azurerm` is short for `registry.terraform.io/hashicorp/azurerm`: hostname, namespace, type.
 
-**2. No provider block needed.** `random` has nothing to configure, so `random_pet` works with only `required_providers`.
+**2. Provider configuration.** `random` has nothing to configure, so `random_pet` works with only `required_providers`. `azurerm` does: comment out `features {}` in the first block.
 
 ```bash
-terraform apply -auto-approve
-terraform output
+terraform validate    # The argument "features" is required
 ```
+
+Put it back.
 
 **3. Local names.** `hashicorp/http` is required as `hashicorp-http`, the way you would name it if another `http` provider were also in use. Its data source has to say `provider = hashicorp-http`.
 
 Remove that line and run:
 
 ```bash
-terraform plan        # Warning: Duplicate required provider
+terraform validate    # Warning: Duplicate required provider
 ```
 
 Put it back.
@@ -51,22 +53,12 @@ Put it back.
 **4. Aliases**
 
 ```bash
-terraform output regions       # ap-southeast-1 and ap-southeast-2
+terraform apply -auto-approve
+terraform output resource_groups
+terraform state pull | grep '"provider"'
 ```
 
-Remove `provider = aws.sydney` from `data.aws_region.sydney`:
-
-```bash
-terraform plan        # sydney now reads ap-southeast-1 from the default
-```
-
-Put it back. Show what happens without credentials:
-
-```bash
-unset AWS_SECRET_ACCESS_KEY
-terraform plan        # No valid credential sources found
-export AWS_SECRET_ACCESS_KEY=demo
-```
+`primary` uses the default configuration and `dr` uses `azurerm.dr`. With a second subscription set, the two IDs show different subscriptions.
 
 ## Clean up
 

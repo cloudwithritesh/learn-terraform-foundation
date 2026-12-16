@@ -6,9 +6,9 @@ output "terraform_latest" {
   value = jsondecode(data.http.terraform_latest.response_body).current_version
 }
 
-output "regions" {
+output "resource_groups" {
   value = {
-    default = data.aws_region.default.region
-    sydney  = data.aws_region.sydney.region
+    primary = azurerm_resource_group.primary.id
+    dr      = azurerm_resource_group.dr.id
   }
 }

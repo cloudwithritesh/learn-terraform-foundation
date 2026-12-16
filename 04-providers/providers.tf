@@ -1,14 +1,12 @@
-# Default configuration: used by any aws_ resource without a provider argument
-provider "aws" {
-  region                      = "ap-southeast-1"
-  skip_credentials_validation = true
-  skip_requesting_account_id  = true
+# Default configuration: used by any azurerm_ resource without a provider argument
+provider "azurerm" {
+  subscription_id = var.subscription_id
+  features {}
 }
 
-# Second configuration of the same provider
-provider "aws" {
-  alias                       = "sydney"
-  region                      = "ap-southeast-2"
-  skip_credentials_validation = true
-  skip_requesting_account_id  = true
+# Second configuration of the same provider, e.g. a DR subscription
+provider "azurerm" {
+  alias           = "dr"
+  subscription_id = coalesce(var.dr_subscription_id, var.subscription_id)
+  features {}
 }

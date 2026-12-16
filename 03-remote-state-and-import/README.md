@@ -4,7 +4,7 @@ Lesson 01 covered the state file itself. This one shares state between two confi
 
 | Folder | Shows |
 |--------|-------|
-| `network/` | the producer: outputs a VPC name, VLAN and subnet |
+| `network/` | the producer: outputs a VNet name, VLAN and subnet |
 | `app/` | the consumer: reads those outputs with `terraform_remote_state` |
 
 ## Setup
@@ -69,7 +69,7 @@ terraform plan                               # no changes
 Terminal 1:
 
 ```bash
-terraform apply -replace=random_pet.vpc      # leave it at the prompt
+terraform apply -replace=random_pet.vnet      # leave it at the prompt
 ```
 
 Terminal 2:
@@ -101,16 +101,16 @@ Delete the import block once it has been applied.
 
 **5. Moved block**
 
-In `main.tf` rename `random_pet.vpc` to `random_pet.network`, and update `outputs.tf`.
+In `main.tf` rename `random_pet.vnet` to `random_pet.network`, and update `outputs.tf`.
 
 ```bash
-terraform plan        # destroy vpc, create network
+terraform plan        # destroy vnet, create network
 ```
 
 Uncomment the block in `moved.tf`:
 
 ```bash
-terraform plan        # random_pet.vpc has moved to random_pet.network
+terraform plan        # random_pet.vnet has moved to random_pet.network
 terraform apply -auto-approve
 ```
 
