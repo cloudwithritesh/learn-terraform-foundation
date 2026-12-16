@@ -1,0 +1,5 @@
+{
+  "team": "platform",
+  "owner": "platform-lead",
+  "members": ["alice", "bob", "carol"]
+}
