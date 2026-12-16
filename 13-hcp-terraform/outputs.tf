@@ -1,0 +1,7 @@
+output "owner" {
+  value = var.owner
+}
+
+output "resource_group" {
+  value = azurerm_resource_group.this.name
+}
