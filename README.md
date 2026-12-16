@@ -8,3 +8,4 @@ Terraform Foundations lessons. Each folder has its own README.
 | 02 | [Variables, locals and outputs](02-variables-locals-outputs/) | input types, validation, tfvars, precedence, locals, outputs, sensitive values |
 | 03 | [Remote state and import](03-remote-state-and-import/) | terraform_remote_state, state CLI, locking, import blocks, config generation, moved blocks |
 | 04 | [Providers](04-providers/) | required_providers, source address, local names, aliases |
+| 05 | [Modules](05-modules/) | child module, inputs, outputs, calling a module twice, count on a module, sources |
