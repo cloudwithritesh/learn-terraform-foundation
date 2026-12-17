@@ -7,10 +7,18 @@ resource "random_pet" "app_name" {
   }
 }
 
-resource "random_integer" "port" {
-  min = 8000
-  max = 8999
+resource "random_pet" "app_name1" {
+  length = 5
+
+  keepers = {
+    environment = var.environment
+  }
 }
+
+# resource "random_integer" "port" {
+#   min = 8000
+#   max = 8999
+# }
 
 resource "random_id" "build" {
   byte_length = 4
@@ -21,7 +29,7 @@ resource "local_file" "app_config" {
   filename = "${path.module}/${var.output_dir}/app-config.json"
   content = jsonencode({
     app_name    = random_pet.app_name.id
-    port        = random_integer.port.result
+   # port        = random_integer.port.result
     environment = var.environment
   })
 }
