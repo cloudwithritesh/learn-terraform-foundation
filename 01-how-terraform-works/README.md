@@ -46,10 +46,20 @@ terraform plan -var environment=prod
 
 ## Dependency graph
 
+`dot` comes from Graphviz. Install it first:
+
+```bash
+brew install graphviz          # macOS
+sudo apt install graphviz      # Ubuntu
+winget install graphviz        # Windows
+```
+
 ```bash
 terraform graph
 terraform graph | dot -Tpng > graph.png
 ```
+
+Without Graphviz, `terraform graph` still prints the graph as DOT text.
 
 Comment out `depends_on` in `welcome` and run `terraform graph` again.
 
